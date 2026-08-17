@@ -9,7 +9,9 @@ export async function sendOtp(email: string) {
   await wait(1200);
 
   if (email.toLowerCase().includes("fail")) {
-    throw new Error("Unable to send OTP. Please try again.");
+    throw new Error(
+      "Unable to send OTP. Please try again.",
+    );
   }
 
   return {
@@ -21,9 +23,10 @@ export async function sendOtp(email: string) {
 export async function verifyOtp(otp: string) {
   await wait(1000);
 
-  // Demo OTP for the assessment.
   if (otp !== "123456") {
-    throw new Error("The OTP you entered is incorrect.");
+    throw new Error(
+      "The OTP you entered is incorrect.",
+    );
   }
 
   return {
@@ -32,14 +35,26 @@ export async function verifyOtp(otp: string) {
   };
 }
 
-export async function completeSignup(values: SignupFormValues) {
+export async function completeSignup(
+  values: SignupFormValues,
+) {
   await wait(1500);
 
-  if (values.inviteCode.toLowerCase() === "fail") {
-    throw new Error("Unable to complete signup. Please try again.");
+  if (
+    values.inviteCode.trim().toLowerCase() ===
+    "fail"
+  ) {
+    throw new Error(
+      "Unable to complete signup. Please try again.",
+    );
   }
 
   return {
     success: true,
+    user: {
+      email: values.email,
+      username: values.username,
+      age: Number(values.age),
+    },
   };
 }

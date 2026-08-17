@@ -1,8 +1,8 @@
 "use client";
 
-import { useState } from "react";
 import { Formik, Form } from "formik";
 import { useRouter } from "next/navigation";
+import { useState } from "react";
 
 import { AuthLayout } from "@/components/layout/AuthLayout";
 import { GettingReadyHeader } from "@/components/brand/GettingReadyHeader";
@@ -12,22 +12,38 @@ import { WizardActions } from "@/components/wizard/WizardActions";
 
 import { EmailStep } from "@/features/signup/steps/EmailStep";
 import { OtpStep } from "@/features/signup/steps/OtpStep";
+import { UsernameStep } from "@/features/signup/steps/UsernameStep";
+import { AgeStep } from "@/features/signup/steps/AgeStep";
+import { InviteCodeStep } from "@/features/signup/steps/InviteCodeStep";
 
 import {
   INITIAL_SIGNUP_VALUES,
+  type SignupStep,
 } from "@/features/signup/signup.types";
 
 import {
   emailSchema,
   otpSchema,
+  usernameSchema,
+  ageSchema,
+  inviteCodeSchema,
 } from "@/features/signup/signup.schema";
 
 import {
   sendOtp,
   verifyOtp,
+  completeSignup,
 } from "@/features/signup/signup.service";
 
 import { useSignupWizard } from "@/hooks/useSignupWizard";
+
+const schemas = {
+  email: emailSchema,
+  otp: otpSchema,
+  username: usernameSchema,
+  age: ageSchema,
+  invite: inviteCodeSchema,
+};
 
 export default function SignupPage() {
   const router = useRouter();
@@ -36,27 +52,23 @@ export default function SignupPage() {
     currentStep,
     nextStep,
     previousStep,
-    isFirstStep,
   } = useSignupWizard();
 
-  const [isSendingOtp, setIsSendingOtp] =
-    useState(false);
+  const [globalError, setGlobalError] =
+    useState<string | null>(null);
 
-  const [isVerifyingOtp, setIsVerifyingOtp] =
+  const [isLoading, setIsLoading] =
     useState(false);
 
   const [resendDisabled, setResendDisabled] =
     useState(false);
-
-  const [globalError, setGlobalError] =
-    useState<string | null>(null);
 
   const handleResend = async (
     email: string,
   ) => {
     setGlobalError(null);
     setResendDisabled(true);
-    setIsSendingOtp(true);
+    setIsLoading(true);
 
     try {
       await sendOtp(email);
@@ -73,7 +85,41 @@ export default function SignupPage() {
 
       setResendDisabled(false);
     } finally {
-      setIsSendingOtp(false);
+      setIsLoading(false);
+    }
+  };
+
+  const renderStep = (
+    step: SignupStep,
+    values: typeof INITIAL_SIGNUP_VALUES,
+  ) => {
+    switch (step) {
+      case "email":
+        return <EmailStep />;
+
+      case "otp":
+        return (
+          <OtpStep
+            onResend={() =>
+              handleResend(values.email)
+            }
+            resendDisabled={
+              resendDisabled || isLoading
+            }
+          />
+        );
+
+      case "username":
+        return <UsernameStep />;
+
+      case "age":
+        return <AgeStep />;
+
+      case "invite":
+        return <InviteCodeStep />;
+
+      default:
+        return null;
     }
   };
 
@@ -81,56 +127,51 @@ export default function SignupPage() {
     <AuthLayout>
       <Formik
         initialValues={INITIAL_SIGNUP_VALUES}
-        validationSchema={
-          currentStep === "email"
-            ? emailSchema
-            : currentStep === "otp"
-              ? otpSchema
-              : undefined
-        }
+        validationSchema={schemas[currentStep]}
         validateOnBlur
         validateOnChange
         onSubmit={async (values) => {
           setGlobalError(null);
 
-          if (currentStep === "email") {
-            setIsSendingOtp(true);
+          try {
+            setIsLoading(true);
 
-            try {
-              await sendOtp(values.email);
-              nextStep();
-            } catch (error) {
-              setGlobalError(
-                error instanceof Error
-                  ? error.message
-                  : "Unable to send OTP.",
-              );
-            } finally {
-              setIsSendingOtp(false);
+            switch (currentStep) {
+              case "email":
+                await sendOtp(values.email);
+                nextStep();
+                break;
+
+              case "otp":
+                await verifyOtp(values.otp);
+                nextStep();
+                break;
+
+              case "username":
+                nextStep();
+                break;
+
+              case "age":
+                nextStep();
+                break;
+
+              case "invite":
+                await completeSignup(values);
+                router.push("/success");
+                break;
             }
-
-            return;
-          }
-
-          if (currentStep === "otp") {
-            setIsVerifyingOtp(true);
-
-            try {
-              await verifyOtp(values.otp);
-              nextStep();
-            } catch (error) {
-              setGlobalError(
-                error instanceof Error
-                  ? error.message
-                  : "Unable to verify OTP.",
-              );
-            } finally {
-              setIsVerifyingOtp(false);
-            }
+          } catch (error) {
+            setGlobalError(
+              error instanceof Error
+                ? error.message
+                : "Something went wrong. Please try again.",
+            );
+          } finally {
+            setIsLoading(false);
           }
         }}
       >
-        {({ values, validateForm, setTouched }) => (
+        {({ values }) => (
           <Form className="flex min-h-[calc(100svh-8rem)] flex-1 flex-col">
             {currentStep === "email" && (
               <>
@@ -142,7 +183,7 @@ export default function SignupPage() {
                   primary={
                     <Button
                       type="submit"
-                      loading={isSendingOtp}
+                      loading={isLoading}
                     >
                       Proceed
                     </Button>
@@ -164,8 +205,7 @@ export default function SignupPage() {
                         handleResend(values.email)
                       }
                       resendDisabled={
-                        resendDisabled ||
-                        isSendingOtp
+                        resendDisabled || isLoading
                       }
                     />
                   </div>
@@ -175,7 +215,7 @@ export default function SignupPage() {
                   primary={
                     <Button
                       type="submit"
-                      loading={isVerifyingOtp}
+                      loading={isLoading}
                     >
                       Verify
                     </Button>
@@ -186,6 +226,99 @@ export default function SignupPage() {
                       onClick={previousStep}
                     >
                       Go Back
+                    </Button>
+                  }
+                />
+              </>
+            )}
+
+            {currentStep === "username" && (
+              <>
+                <div className="flex flex-1 flex-col pt-20 sm:pt-24">
+                  <GettingReadyHeader />
+
+                  <div className="mt-20">
+                    <UsernameStep />
+                  </div>
+                </div>
+
+                <WizardActions
+                  primary={
+                    <Button
+                      type="submit"
+                      loading={isLoading}
+                    >
+                      Next
+                    </Button>
+                  }
+                  secondary={
+                    <Button
+                      variant="secondary"
+                      onClick={previousStep}
+                    >
+                      Back
+                    </Button>
+                  }
+                />
+              </>
+            )}
+
+            {currentStep === "age" && (
+              <>
+                <div className="flex flex-1 flex-col pt-20 sm:pt-24">
+                  <GettingReadyHeader />
+
+                  <div className="mt-20">
+                    <AgeStep />
+                  </div>
+                </div>
+
+                <WizardActions
+                  primary={
+                    <Button
+                      type="submit"
+                      loading={isLoading}
+                    >
+                      Next
+                    </Button>
+                  }
+                  secondary={
+                    <Button
+                      variant="secondary"
+                      onClick={previousStep}
+                    >
+                      Back
+                    </Button>
+                  }
+                />
+              </>
+            )}
+
+            {currentStep === "invite" && (
+              <>
+                <div className="flex flex-1 flex-col pt-20 sm:pt-24">
+                  <GettingReadyHeader />
+
+                  <div className="mt-20">
+                    <InviteCodeStep />
+                  </div>
+                </div>
+
+                <WizardActions
+                  primary={
+                    <Button
+                      type="submit"
+                      loading={isLoading}
+                    >
+                      Sign Up
+                    </Button>
+                  }
+                  secondary={
+                    <Button
+                      variant="secondary"
+                      onClick={previousStep}
+                    >
+                      Back
                     </Button>
                   }
                 />

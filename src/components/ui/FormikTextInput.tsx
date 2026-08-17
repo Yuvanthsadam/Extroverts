@@ -22,6 +22,25 @@ export function FormikTextInput({
 }: FormikTextInputProps) {
   const [field, meta] = useField(name);
 
+  const handleChange = (
+    event: React.ChangeEvent<HTMLInputElement>,
+  ) => {
+    let value = event.target.value;
+
+    if (props.inputMode === "numeric") {
+      value = value.replace(/\D/g, "");
+    }
+
+    field.onChange({
+      ...event,
+      target: {
+        ...event.target,
+        name,
+        value,
+      },
+    });
+  };
+
   return (
     <TextInput
       id={id}
@@ -30,6 +49,7 @@ export function FormikTextInput({
       touched={meta.touched}
       {...field}
       {...props}
+      onChange={handleChange}
     />
   );
 }
