@@ -89,39 +89,39 @@ export default function SignupPage() {
     }
   };
 
-  const renderStep = (
-    step: SignupStep,
-    values: typeof INITIAL_SIGNUP_VALUES,
-  ) => {
-    switch (step) {
-      case "email":
-        return <EmailStep />;
+//   const renderStep = (
+//     step: SignupStep,
+//     values: typeof INITIAL_SIGNUP_VALUES,
+//   ) => {
+//     switch (step) {
+//       case "email":
+//         return <EmailStep />;
 
-      case "otp":
-        return (
-          <OtpStep
-            onResend={() =>
-              handleResend(values.email)
-            }
-            resendDisabled={
-              resendDisabled || isLoading
-            }
-          />
-        );
+//       case "otp":
+//         return (
+//           <OtpStep
+//             onResend={() =>
+//               handleResend(values.email)
+//             }
+//             resendDisabled={
+//               resendDisabled || isLoading
+//             }
+//           />
+//         );
 
-      case "username":
-        return <UsernameStep />;
+//       case "username":
+//         return <UsernameStep />;
 
-      case "age":
-        return <AgeStep />;
+//       case "age":
+//         return <AgeStep />;
 
-      case "invite":
-        return <InviteCodeStep />;
+//       case "invite":
+//         return <InviteCodeStep />;
 
-      default:
-        return null;
-    }
-  };
+//       default:
+//         return null;
+//     }
+//   };
 
   return (
     <AuthLayout>

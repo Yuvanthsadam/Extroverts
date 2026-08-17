@@ -3,7 +3,9 @@ import type {
   ReactNode,
 } from "react";
 
-type ButtonVariant = "primary" | "secondary";
+type ButtonVariant =
+  | "primary"
+  | "secondary";
 
 interface ButtonProps
   extends ButtonHTMLAttributes<HTMLButtonElement> {
@@ -21,28 +23,31 @@ export function Button({
   type = "button",
   ...props
 }: ButtonProps) {
-  const baseStyles =
-    "flex min-h-14 w-full items-center justify-center rounded-button px-6 text-base font-semibold uppercase tracking-wide transition-all duration-200";
+  const base =
+    "flex min-h-[58px] w-full items-center justify-center rounded-[14px] px-6 text-[15px] font-semibold uppercase tracking-[0.08em] transition-all duration-200";
 
-  const variants: Record<ButtonVariant, string> = {
+  const variants = {
     primary:
-      "bg-brand-white text-brand-black hover:bg-gray-200 active:scale-[0.99]",
+      "bg-brand-white text-brand-black hover:bg-neutral-200 active:scale-[0.99]",
     secondary:
-      "border border-brand-white bg-transparent text-brand-white hover:bg-brand-white/5 active:scale-[0.99]",
+      "border border-border-primary bg-transparent text-brand-white hover:border-brand-white hover:bg-white/[0.03] active:scale-[0.99]",
   };
+
+  const disabledStyles =
+    disabled || loading
+      ? "cursor-not-allowed opacity-45"
+      : "";
 
   return (
     <button
       type={type}
       disabled={disabled || loading}
-      className={`${baseStyles} ${variants[variant]} ${
-        disabled || loading ? "opacity-50" : ""
-      } ${className}`}
+      className={`${base} ${variants[variant]} ${disabledStyles} ${className}`}
       {...props}
     >
       {loading ? (
-        <span className="flex items-center gap-2">
-          <span className="h-5 w-5 animate-spin rounded-full border-2 border-current border-t-transparent" />
+        <span className="flex items-center gap-3">
+          <span className="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent" />
           <span>Loading...</span>
         </span>
       ) : (
