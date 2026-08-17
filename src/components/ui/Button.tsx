@@ -1,8 +1,12 @@
-import type { ButtonHTMLAttributes, ReactNode } from "react";
+import type {
+  ButtonHTMLAttributes,
+  ReactNode,
+} from "react";
 
 type ButtonVariant = "primary" | "secondary";
 
-interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+interface ButtonProps
+  extends ButtonHTMLAttributes<HTMLButtonElement> {
   children: ReactNode;
   variant?: ButtonVariant;
   loading?: boolean;
@@ -14,6 +18,7 @@ export function Button({
   loading = false,
   disabled,
   className = "",
+  type = "button",
   ...props
 }: ButtonProps) {
   const baseStyles =
@@ -28,7 +33,7 @@ export function Button({
 
   return (
     <button
-      type="button"
+      type={type}
       disabled={disabled || loading}
       className={`${baseStyles} ${variants[variant]} ${
         disabled || loading ? "opacity-50" : ""
