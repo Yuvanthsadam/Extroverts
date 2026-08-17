@@ -1,26 +1,96 @@
 @import "tailwindcss";
 
+@theme {
+  /* ================================
+     Brand Colors
+     ================================ */
+
+  --color-brand-black: #000000;
+  --color-brand-dark: #151515;
+  --color-brand-white: #ffffff;
+
+  --color-brand-purple: #8b2be2;
+  --color-brand-pink: #ff4fa3;
+
+  /* ================================
+     Text
+     ================================ */
+
+  --color-text-primary: #ffffff;
+  --color-text-secondary: #d1d1d1;
+  --color-text-muted: #777777;
+  --color-text-disabled: #a6a6a6;
+
+  /* ================================
+     Borders
+     ================================ */
+
+  --color-border-primary: #555555;
+  --color-border-secondary: #303030;
+  --color-border-active: #ffffff;
+
+  /* ================================
+     States
+     ================================ */
+
+  --color-state-error: #ef3340;
+  --color-state-success: #22c55e;
+  --color-state-warning: #f59e0b;
+
+  /* ================================
+     Typography
+     ================================ */
+
+  --font-poppins: "Poppins", sans-serif;
+
+  /* ================================
+     Radius
+     ================================ */
+
+  --radius-input: 14px;
+  --radius-button: 14px;
+  --radius-card: 18px;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: dark;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+* {
+  box-sizing: border-box;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  min-height: 100%;
+  background: var(--color-brand-black);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  min-height: 100vh;
+  margin: 0;
+  background: var(--color-brand-black);
+  color: var(--color-text-primary);
+  font-family: var(--font-poppins);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+::selection {
+  background: var(--color-brand-purple);
+  color: var(--color-brand-white);
 }
