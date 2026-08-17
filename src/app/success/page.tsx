@@ -16,7 +16,7 @@ export default function SuccessPage() {
           </div>
 
           <h1 className="text-4xl font-bold sm:text-5xl">
-            You're in!
+            You&apos;re in!
           </h1>
 
           <p className="mt-5 max-w-md text-base leading-relaxed text-text-muted sm:text-lg">

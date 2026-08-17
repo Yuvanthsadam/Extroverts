@@ -1,7 +1,5 @@
 "use client";
 
-import { useFormikContext } from "formik";
-import type { SignupFormValues } from "../signup.types";
 import { FormikTextInput } from "@/components/ui/FormikTextInput";
 
 export function AgeStep() {
@@ -23,7 +21,7 @@ export function AgeStep() {
       </div>
 
       <p className="mt-5 text-sm leading-relaxed text-text-muted sm:text-base">
-        We need your age to verify you're eligible to
+        We need your age to verify you&apos;re eligible to
         join the community.
       </p>
     </div>

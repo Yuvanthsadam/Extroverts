@@ -18,7 +18,6 @@ import { InviteCodeStep } from "@/features/signup/steps/InviteCodeStep";
 
 import {
   INITIAL_SIGNUP_VALUES,
-  type SignupStep,
 } from "@/features/signup/signup.types";
 
 import {

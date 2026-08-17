@@ -8,7 +8,7 @@ export default function TermsPage() {
       <section className="flex flex-1 flex-col pt-24 sm:pt-28 lg:pt-32">
         <div className="max-w-3xl">
           <p className="text-[26px] font-bold uppercase leading-[1.45] tracking-[-0.02em] sm:text-[34px] sm:leading-[1.45] lg:text-[38px]">
-            BY USING THIS APP, YOU'RE
+            BY USING THIS APP, YOU&apos;RE
             <br />
             AGREEING TO KEEP THINGS FUN,
             <br />
@@ -20,7 +20,7 @@ export default function TermsPage() {
             <br />
             IS A MUST—TREAT OTHERS HOW
             <br />
-            YOU'D WANT TO BE TREATED.
+            YOU&apos;D WANT TO BE TREATED.
             <br />
             EVERYONE HERE IS LOOKING FOR
             <br />
@@ -29,7 +29,7 @@ export default function TermsPage() {
             <br />
             YOUR BEST VIBE AND EXPECT
             <br />
-            THE SAME FROM OTHERS. LET'S
+            THE SAME FROM OTHERS. LET&apos;S
             <br />
             PARTY RESPONSIBLY AND MAKE
             <br />

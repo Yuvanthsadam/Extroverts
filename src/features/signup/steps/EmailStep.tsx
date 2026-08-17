@@ -38,7 +38,7 @@ export function EmailStep() {
         />
 
         <span className="text-lg font-semibold leading-tight sm:text-xl">
-          I'd like to subscribe to your newsletter
+          I&apos;d like to subscribe to your newsletter
         </span>
       </label>
     </div>

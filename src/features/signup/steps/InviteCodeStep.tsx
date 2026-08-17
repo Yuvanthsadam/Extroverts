@@ -20,7 +20,7 @@ export function InviteCodeStep() {
       </div>
 
       <p className="mt-5 text-sm leading-relaxed text-text-muted sm:text-base">
-        Don't have one? No worries, you can continue
+        Don&apos;t have one? No worries, you can continue
         without an invite code.
       </p>
     </div>
