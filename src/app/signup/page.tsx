@@ -53,6 +53,8 @@ export default function SignupPage() {
     previousStep,
   } = useSignupWizard();
 
+  const shouldShowBrandLogo = currentStep === "email";
+
   const [globalError, setGlobalError] =
     useState<string | null>(null);
 
@@ -123,7 +125,7 @@ export default function SignupPage() {
 //   };
 
   return (
-    <AuthLayout>
+    <AuthLayout showLogo={shouldShowBrandLogo}>
       <Formik
         initialValues={INITIAL_SIGNUP_VALUES}
         validationSchema={schemas[currentStep]}
