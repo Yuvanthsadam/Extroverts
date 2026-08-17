@@ -4,8 +4,8 @@ import { Button } from "@/components/ui/Button";
 
 export default function SuccessPage() {
   return (
-    <main className="min-h-[100svh] bg-brand-black">
-      <div className="mx-auto flex min-h-[100svh] w-full max-w-[900px] flex-col px-6 pb-8 pt-10 sm:px-10 sm:pt-12 lg:px-14">
+    <main className="min-h-svh bg-brand-black">
+      <div className="mx-auto flex min-h-svh w-full max-w-225 flex-col px-6 pb-8 pt-10 sm:px-10 sm:pt-12 lg:px-14">
         <BrandLogo className="text-6xl sm:text-7xl" />
 
         <section className="flex flex-1 flex-col items-center justify-center text-center">

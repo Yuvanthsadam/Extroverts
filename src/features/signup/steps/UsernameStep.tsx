@@ -10,7 +10,7 @@ export function UsernameStep() {
 
   return (
     <div className="flex flex-col">
-      <h2 className="max-w-[700px] text-4xl font-bold leading-[1.1] tracking-tight sm:text-5xl">
+      <h2 className="max-w-175 text-4xl font-bold leading-[1.1] tracking-tight sm:text-5xl">
         Create a username that fits your vibe!
       </h2>
 
